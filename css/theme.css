@@ -1,0 +1,286 @@
+/* ==========================================================================
+   SAFEE'S CATERING — THEME.CSS
+   Design tokens only. No component styles. All variables referenced via var()
+   in style.css and responsive.css.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap');
+
+:root {
+
+  /* ─── BACKGROUND COLORS ─── */
+  /* Deep dark with subtle purple undertone — matches logo's rich violet identity */
+  --color-bg-main:    #08050F;
+  --color-bg-soft:    #100A1C;
+  --color-bg-card:    #18102A;
+  --color-bg-deeper:  #040208;
+  --color-bg-nav:     rgba(8, 5, 15, 0.96);
+
+  /* ─── PRIMARY — ROYAL PURPLE (logo color) ─── */
+  --color-primary:       #8B31D8;   /* main logo purple */
+  --color-primary-light: #C084FC;   /* lavender — flame highlights */
+  --color-primary-dark:  #5B1A9E;   /* deep violet — logo shadow */
+  --color-primary-glow:  rgba(139, 49, 216, 0.38);
+  --color-primary-faint: rgba(139, 49, 216, 0.10);
+
+  /* ─── ACCENT COLORS ─── */
+  --color-violet:      #6B21A8;              /* darkest logo purple */
+  --color-indigo:      #3D1060;              /* near-black purple for depth */
+  --color-flame:       #A855F7;              /* bright purple flame accent */
+  --color-fire:        #C084FC;              /* light lavender — replaces fire orange */
+  --color-fire-glow:   rgba(168, 85, 247, 0.28);
+  --color-mint:        #7C3AED;              /* electric violet accent */
+
+  /* ─── TEXT / NEUTRAL ─── */
+  --color-cream:   #F3EEFF;   /* soft lavender-white */
+  --color-ivory:   #E9E0F8;   /* warm violet-tinted white */
+  --color-muted:   #A897C4;   /* muted purple-gray */
+  --color-smoke:   #CFC5E8;   /* light lavender smoke */
+  --color-dim:     #665880;   /* dimmed purple-gray */
+
+  /* ─── BORDERS ─── */
+  --color-border:        rgba(192, 132, 252, 0.16);
+  --color-border-bright: rgba(139, 49, 216, 0.55);
+  --color-border-subtle: rgba(192, 132, 252, 0.07);
+
+  /* ─── STATE COLORS ─── */
+  --color-error:   #E05252;
+  --color-success: #52A96F;
+
+  /* ─── TYPOGRAPHY ─── */
+  --font-heading:  'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sub:      'Cormorant Garamond', Georgia, serif;
+  --font-body:     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-label:    'Montserrat', 'Segoe UI', sans-serif;
+
+  /* Font weights */
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-black:    900;
+
+  /* Font sizes */
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.875rem;
+  --fs-base: 1rem;
+  --fs-md:   1.125rem;
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  1.875rem;
+  --fs-3xl:  2.25rem;
+  --fs-4xl:  3rem;
+  --fs-5xl:  3.75rem;
+  --fs-6xl:  4.5rem;
+  --fs-7xl:  5.5rem;
+  --fs-8xl:  7rem;
+
+  /* Line heights */
+  --lh-tight:  1.1;
+  --lh-snug:   1.3;
+  --lh-normal: 1.6;
+  --lh-loose:  1.85;
+
+  /* Letter spacing */
+  --ls-tighter: -0.03em;
+  --ls-tight:   -0.01em;
+  --ls-normal:   0em;
+  --ls-wide:     0.06em;
+  --ls-wider:    0.12em;
+  --ls-widest:   0.2em;
+
+  /* ─── SPACING ─── */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  2.5rem;
+  --space-xl:  4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+
+  /* ─── LAYOUT ─── */
+  --container:    1240px;
+  --container-sm: 860px;
+
+  /* ─── BORDER RADIUS ─── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   14px;
+  --radius-xl:   22px;
+  --radius-2xl:  32px;
+  --radius-full: 9999px;
+
+  /* ─── SHADOWS ─── */
+  --shadow-soft:   0 4px 24px rgba(0, 0, 0, 0.50);
+  --shadow-card:   0 8px 40px rgba(0, 0, 0, 0.60);
+  --shadow-deep:   0 16px 64px rgba(0, 0, 0, 0.75);
+  --shadow-gold:   0 8px 48px rgba(139, 49, 216, 0.35);   /* purple glow */
+  --shadow-glow:   0 0 32px rgba(139, 49, 216, 0.28);
+  --shadow-fire:   0 0 48px rgba(168, 85, 247, 0.28);
+  --shadow-inset:  inset 0 2px 8px rgba(0, 0, 0, 0.45);
+
+  /* ─── GRADIENTS ─── */
+  /* Hero overlay — dark with very subtle purple tint on left */
+  --gradient-hero-overlay:  linear-gradient(
+    to right,
+    rgba(8, 5, 15, 0.90) 0%,
+    rgba(8, 5, 15, 0.58) 55%,
+    rgba(8, 5, 15, 0.12) 100%
+  );
+  --gradient-hero-bottom:   linear-gradient(
+    to top,
+    rgba(8, 5, 15, 1.00) 0%,
+    rgba(8, 5, 15, 0.65) 30%,
+    transparent 100%
+  );
+  --gradient-card-overlay:  linear-gradient(
+    to top,
+    rgba(8, 5, 15, 0.94) 0%,
+    rgba(16, 10, 28, 0.45) 60%,
+    transparent 100%
+  );
+
+  /* Primary shine — purple gradient (replaces gold) */
+  --gradient-gold-shine:    linear-gradient(
+    135deg,
+    var(--color-primary-light) 0%,
+    var(--color-primary)       50%,
+    var(--color-primary-dark)  100%
+  );
+
+  --gradient-section-fade:  linear-gradient(
+    to bottom,
+    var(--color-bg-main) 0%,
+    var(--color-bg-soft) 50%,
+    var(--color-bg-main) 100%
+  );
+
+  /* CTA section — deep violet to near-black */
+  --gradient-cta:           linear-gradient(
+    135deg,
+    #2D0F52 0%,
+    var(--color-bg-deeper) 55%,
+    #3D1060 100%
+  );
+
+  --gradient-vignette:      radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(8, 5, 15, 0.72) 100%
+  );
+
+  /* ─── TRANSITIONS ─── */
+  --t-fast:      0.18s ease;
+  --t-base:      0.35s ease;
+  --t-slow:      0.65s ease;
+  --t-cinematic: 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --t-spring:    0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ─── Z-INDEX LAYERS ─── */
+  --z-base:     1;
+  --z-above:    10;
+  --z-dropdown: 100;
+  --z-nav:      500;
+  --z-mobile:   800;
+  --z-overlay:  900;
+  --z-top:      1000;
+
+}
+
+/* ==========================================================================
+   LIGHT MODE — Warm Cream + Royal Purple
+   Applied when <html data-theme="light">
+   ========================================================================== */
+
+[data-theme="light"] {
+
+  /* ─── BACKGROUNDS — warm cream palette ─── */
+  --color-bg-main:    #FDF6EC;
+  --color-bg-soft:    #F5EBD5;
+  --color-bg-card:    #FFFFFF;
+  --color-bg-deeper:  #EDE1C8;
+  --color-bg-nav:     rgba(253, 246, 236, 0.97);
+
+  /* ─── PRIMARY purple stays the same ─── */
+  --color-primary:       #7B21C8;
+  --color-primary-light: #9333EA;
+  --color-primary-dark:  #5B1A9E;
+  --color-primary-glow:  rgba(123, 33, 200, 0.22);
+  --color-primary-faint: rgba(123, 33, 200, 0.08);
+
+  /* ─── ACCENTS ─── */
+  --color-flame:     #8B31D8;
+  --color-fire:      #A855F7;
+  --color-fire-glow: rgba(139, 49, 216, 0.18);
+
+  /* ─── TEXT — dark purple on cream ─── */
+  --color-cream:   #1A0836;   /* headings — very dark purple */
+  --color-ivory:   #2D1255;   /* body text — dark purple */
+  --color-muted:   #6B4D94;   /* muted text — medium purple */
+  --color-smoke:   #3D2470;   /* secondary text */
+  --color-dim:     #9B80BC;   /* placeholder / dim */
+
+  /* ─── BORDERS — purple-tinted on cream ─── */
+  --color-border:        rgba(107, 33, 168, 0.14);
+  --color-border-bright: rgba(107, 33, 168, 0.38);
+  --color-border-subtle: rgba(107, 33, 168, 0.07);
+
+  /* ─── SHADOWS — softer, purple-tinted ─── */
+  --shadow-soft:  0 4px 24px rgba(107, 33, 168, 0.10);
+  --shadow-card:  0 8px 40px rgba(107, 33, 168, 0.13);
+  --shadow-deep:  0 16px 64px rgba(107, 33, 168, 0.16);
+  --shadow-gold:  0 8px 48px rgba(123, 33, 200, 0.20);
+  --shadow-glow:  0 0 32px rgba(123, 33, 200, 0.16);
+  --shadow-fire:  0 0 48px rgba(139, 49, 216, 0.16);
+  --shadow-inset: inset 0 2px 8px rgba(107, 33, 168, 0.10);
+
+  /* ─── GRADIENTS ─── */
+  /* Hero overlay: keep dark — food photo needs contrast for text */
+  --gradient-hero-overlay: linear-gradient(
+    to right,
+    rgba(8, 5, 15, 0.88) 0%,
+    rgba(8, 5, 15, 0.52) 55%,
+    rgba(8, 5, 15, 0.08) 100%
+  );
+  /* Hero bottom fade: blend into cream background */
+  --gradient-hero-bottom: linear-gradient(
+    to top,
+    #FDF6EC 0%,
+    rgba(253, 246, 236, 0.75) 25%,
+    transparent 100%
+  );
+  /* Card overlay: cream-tinted */
+  --gradient-card-overlay: linear-gradient(
+    to top,
+    rgba(253, 246, 236, 0.96) 0%,
+    rgba(245, 235, 213, 0.55) 60%,
+    transparent 100%
+  );
+  /* Button shine: same purple gradient */
+  --gradient-gold-shine: linear-gradient(
+    135deg,
+    var(--color-primary-light) 0%,
+    var(--color-primary)       50%,
+    var(--color-primary-dark)  100%
+  );
+  /* CTA section: light lavender-cream */
+  --gradient-cta: linear-gradient(
+    135deg,
+    #E9D8FF 0%,
+    #FDF6EC 50%,
+    #DFC8FF 100%
+  );
+  --gradient-section-fade: linear-gradient(
+    to bottom,
+    var(--color-bg-main) 0%,
+    var(--color-bg-soft) 50%,
+    var(--color-bg-main) 100%
+  );
+  --gradient-vignette: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(253, 246, 236, 0.55) 100%
+  );
+
+}

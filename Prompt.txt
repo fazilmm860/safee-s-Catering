@@ -1,0 +1,403 @@
+Create a premium, cinematic, modern website for “Safee’s Catering”, a Tamil Nadu biriyani catering brand, using only HTML, CSS, and JavaScript.
+
+The website must feel like a luxury food advertisement website: warm, rich, cinematic, traditional, premium, mouth-watering, and professional. The main visual direction should focus on Tamil Nadu biriyani, dum cooking, catering quality, parcel service, wedding events, and professional food service.
+
+Do not use React, Tailwind, Bootstrap, or external UI frameworks. Use clean HTML, CSS, and vanilla JavaScript only.
+
+Website pages:
+1. Home
+2. About Us
+3. Services
+4. Contact Us
+
+Main requirement:
+Use the uploaded hero video frame sequence from the folder:
+
+assets/hero/ezgif-frame-001
+assets/hero/ezgif-frame-002
+assets/hero/ezgif-frame-003
+...
+assets/hero/ezgif-frame-220
+
+There are 220 hero frames. Use these frames to create a scroll-controlled cinematic hero animation. As the user scrolls through the hero section, the frame images should change smoothly like a premium food advertisement video.
+
+Important:
+The frame file extension may be .jpg, .jpeg, .png, or .webp. Create the JavaScript in a way that allows easy control using a variable such as:
+
+const FRAME_PATH = "assets/hero/";
+const FRAME_PREFIX = "ezgif-frame-";
+const FRAME_EXTENSION = ".jpg";
+const TOTAL_FRAMES = 220;
+
+Use zero-padded frame numbers:
+001, 002, 003, up to 220.
+
+Project folder structure:
+Create the project with this structure:
+
+/safee-catering
+  index.html
+  about.html
+  services.html
+  contact.html
+
+  /css
+    theme.css
+    style.css
+    responsive.css
+
+  /js
+    main.js
+    hero-sequence.js
+
+  /assets
+    /hero
+      ezgif-frame-001.jpg
+      ezgif-frame-002.jpg
+      ...
+      ezgif-frame-220.jpg
+
+    /images
+    /icons
+    /logo
+
+  /docs
+    project-document.md
+    website-architecture.md
+
+Very important theme requirement:
+Create a separate theme file:
+
+css/theme.css
+
+All color themes, typography variables, spacing variables, border radius, shadows, gradients, transition timing, and reusable design tokens must be handled inside theme.css.
+
+Do not hardcode repeated colors in style.css. Use CSS variables from theme.css.
+
+Theme file must include:
+
+:root {
+  color variables;
+  typography variables;
+  spacing variables;
+  border radius variables;
+  shadow variables;
+  gradient variables;
+  animation timing variables;
+}
+
+Required color theme:
+Use a premium Tamil Nadu biriyani catering color palette.
+
+Primary colors:
+- Deep charcoal / black for luxury background
+- Warm biriyani gold
+- Copper / bronze
+- Cream / ivory
+- Deep maroon
+- Fire orange glow
+- Fresh mint green as small accent
+- Soft smoke gray
+
+Suggested CSS variables:
+
+--color-bg-main: #0F0B08;
+--color-bg-soft: #1A120D;
+--color-bg-card: #241811;
+
+--color-primary: #C88A2D;
+--color-primary-light: #F2C15B;
+--color-primary-dark: #8B5518;
+
+--color-copper: #A65F2B;
+--color-maroon: #5A1F16;
+--color-fire: #FF7A1A;
+
+--color-cream: #FFF2D8;
+--color-ivory: #F7E7C6;
+--color-muted: #B9A98E;
+
+--color-smoke: #D8D0C2;
+--color-border: rgba(255, 224, 178, 0.18);
+
+--color-mint: #4F8F5B;
+
+Typography direction:
+Use elegant premium typography. Use a strong serif font style for headings and a clean sans-serif style for body text. If using Google Fonts is allowed, use fonts like Playfair Display or Cormorant Garamond for headings and Inter or Poppins for body. If external fonts are not allowed, use safe fallback font stacks.
+
+Typography variables must be inside theme.css:
+
+--font-heading
+--font-body
+--font-script-optional
+
+Design style:
+The website should feel cinematic and advertisement-ready:
+- Dark luxury background
+- Warm golden highlights
+- Fire glow effects
+- Smoke/steam visual atmosphere
+- Large food visuals
+- Premium spacing
+- Smooth scroll effects
+- Soft reveal animation
+- Parallax feel
+- Elegant buttons
+- Glassmorphism where suitable
+- High-end catering brand look
+
+Header requirements:
+Create a fixed premium header.
+Logo on the left.
+Navigation links on the right:
+Home, About Us, Services, Contact Us.
+Add a CTA button: “Book Catering” or “Get Quote”.
+
+Header behavior:
+- Transparent over hero at top
+- Becomes darker/blurred on scroll
+- Add subtle border-bottom on scroll
+- Smooth nav hover underline animation
+- Mobile hamburger menu
+- Smooth open/close mobile nav
+
+Hero section requirements:
+The Home page hero section must use the 220 image frames from assets/hero as a scroll-driven frame-by-frame animation.
+
+Hero behavior:
+- Use a canvas or image element for the frame sequence.
+- Preload frames for smooth playback.
+- Map scroll progress to frame index.
+- Keep the hero section tall enough for cinematic scroll storytelling.
+- The frame sequence should stay sticky while scrolling.
+- Add gradient overlay to keep text readable.
+- Add subtle vignette and warm light overlay.
+
+Hero content layout:
+Do not place one huge centered word.
+Use a refined editorial layout:
+- Top-left small label
+- Main title
+- Short subtitle
+- CTA buttons
+- Lower-left or lower-right supporting text
+- Keep text premium and readable
+
+Hero text should change based on scroll progress.
+
+Example scroll text states:
+
+Frame progress 0%:
+Title: “The Art of Tamil Nadu Dum Biriyani”
+Subtitle: “Slow-cooked with tradition, sealed with aroma, served with pride.”
+
+Frame progress 25%:
+Title: “Sealed for Aroma”
+Subtitle: “Every grain absorbs the richness of authentic dum cooking.”
+
+Frame progress 50%:
+Title: “Crafted for Celebrations”
+Subtitle: “Premium biriyani catering for weddings, events, and family gatherings.”
+
+Frame progress 75%:
+Title: “Served Hot. Served Fresh.”
+Subtitle: “From our dum pot to your guests with unmatched flavor.”
+
+Frame progress 100%:
+Title: “Safee’s Catering”
+Subtitle: “Tamil Nadu biriyani specialists for unforgettable occasions.”
+
+Hero buttons:
+Primary button: “Book Catering”
+Secondary button: “Explore Services”
+
+Home page sections:
+1. Header
+2. Cinematic scroll hero with frame sequence
+3. Brand intro section
+4. Signature biriyani section
+5. Services preview
+6. Why choose Safee’s Catering
+7. Event catering highlight
+8. Gallery / food showcase
+9. Final CTA section
+10. Footer
+
+About Us page:
+Create a premium About Us page with:
+- Cinematic page hero
+- Story of Safee’s Catering
+- Tamil Nadu biriyani tradition
+- Food quality and preparation values
+- Catering experience
+- Trust/quality promise
+- Warm family-friendly brand tone
+
+Services page:
+Create a premium Services page with:
+- Wedding biriyani catering
+- Corporate catering
+- Family function catering
+- Party and event catering
+- Parcel biriyani service
+- Custom menu options
+- Service cards with hover effects
+- CTA to contact
+
+Contact Us page:
+Create a premium Contact page with:
+- Contact hero
+- Inquiry form UI
+- Name, phone, event type, guest count, date, message
+- Basic JavaScript form validation
+- Contact information area
+- Business hours placeholder if not available
+- Service area placeholder if not available
+- CTA section
+
+Content tone:
+Write copy that feels premium, warm, trustworthy, and authentic.
+Avoid generic filler.
+Use language suitable for a Tamil Nadu biriyani catering specialist.
+The website should feel suitable for weddings, functions, corporate events, and parcel orders.
+
+Animation requirements:
+Add:
+- Scroll-triggered reveal animations
+- Smooth hero frame sequence animation
+- Text changes tied to hero scroll progress
+- Parallax-style background movement
+- Button hover effects
+- Card hover depth effects
+- Image hover zoom effects
+- Smooth mobile menu animation
+- Header style change on scroll
+- Subtle steam/glow overlay effects if possible using CSS
+
+Hero sequence JavaScript requirements:
+Create js/hero-sequence.js.
+
+The script should:
+1. Set TOTAL_FRAMES = 220
+2. Build image paths using zero-padded frame numbers
+3. Preload images
+4. Draw frames on canvas or update image src
+5. Connect scroll progress to current frame
+6. Update hero title/subtitle based on progress
+7. Use requestAnimationFrame for performance
+8. Handle resize events
+9. Fallback to first frame if JavaScript fails
+10. Respect prefers-reduced-motion by showing a static frame instead of heavy animation
+
+Performance requirements:
+- Preload frames carefully
+- Avoid layout shift
+- Use requestAnimationFrame
+- Use passive scroll listeners where appropriate
+- Optimize for mobile
+- On mobile, allow simplified animation or lower frame update frequency if needed
+- Keep code clean and maintainable
+
+CSS requirements:
+theme.css:
+Only design tokens, root variables, color system, typography variables, spacing, shadows, gradients, transitions.
+
+style.css:
+Main desktop styling, page sections, components, layout, hero, cards, buttons, footer.
+
+responsive.css:
+All media queries for tablet and mobile.
+
+Use CSS variables everywhere:
+Example:
+background: var(--color-bg-main);
+color: var(--color-cream);
+box-shadow: var(--shadow-soft);
+border-radius: var(--radius-xl);
+
+Do not repeat raw hex values across style files. Put them in theme.css.
+
+Components to create:
+- Fixed header
+- Mobile navigation
+- Premium CTA button
+- Secondary outline button
+- Hero text block
+- Scroll progress text states
+- Section label
+- Feature card
+- Service card
+- Gallery card
+- Contact form
+- Footer columns
+- Back-to-top button
+
+Visual details:
+Use warm gradients:
+- Charcoal to deep brown
+- Gold glow
+- Fire orange radial glow
+- Subtle smoke overlay
+- Copper border highlights
+
+Use premium effects:
+- backdrop-filter blur for header
+- soft gold border
+- subtle shadow
+- image mask or rounded corners
+- cinematic vignette overlay
+- slow reveal animation
+
+Accessibility:
+- Use semantic HTML5
+- Use proper heading hierarchy
+- Add alt text for images
+- Buttons and links must be keyboard accessible
+- Add aria-label for hamburger menu
+- Maintain color contrast
+- Do not rely only on animation to show important information
+
+Responsive behavior:
+Desktop:
+Full cinematic hero sequence with sticky scroll animation.
+
+Tablet:
+Keep hero sequence but simplify spacing and text size.
+
+Mobile:
+Keep premium look, but reduce animation intensity if necessary.
+Hero text should be readable.
+Navigation should become hamburger menu.
+Cards should stack vertically.
+
+Deliverables:
+Generate complete code for:
+
+1. index.html
+2. about.html
+3. services.html
+4. contact.html
+5. css/theme.css
+6. css/style.css
+7. css/responsive.css
+8. js/main.js
+9. js/hero-sequence.js
+10. docs/project-document.md
+11. docs/website-architecture.md
+
+Before writing the code, first create:
+1. Project overview
+2. Target audience
+3. Website goals
+4. Design direction
+5. Color theme explanation
+6. Sitemap
+7. Page-by-page content plan
+8. Component list
+9. Folder structure
+10. Development plan
+
+After planning, create the full working website files.
+
+Final quality expectation:
+The result should look like a high-end cinematic food catering website, not a basic landing page. It should feel like a premium advertisement website for Safee’s Catering, using the biriyani hero frame sequence as the main storytelling feature.
